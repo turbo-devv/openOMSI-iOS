@@ -3707,30 +3707,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "omsi-check"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "clap",
- "env_logger",
- "log",
- "omsi-cfg",
- "omsi-content",
- "omsi-map",
- "omsi-model",
- "omsi-o3d",
- "omsi-scenery",
- "omsi-script",
- "omsi-sim",
- "omsi-texture",
- "omsi-timetable",
- "omsi-vehicle",
- "parking_lot 0.13.0",
- "rayon",
- "walkdir",
-]
-
-[[package]]
 name = "omsi-content"
 version = "0.1.0"
 dependencies = [

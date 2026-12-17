@@ -53,9 +53,7 @@ members = [
     "crates/omsi-mt",
     "crates/omsi-app",
     "crates/omsi-srcscan",
-    "tools/omsi-check",
 ]
-exclude = ["launcher/src-tauri"]
 
 [workspace.package]
 version = "0.1.0"

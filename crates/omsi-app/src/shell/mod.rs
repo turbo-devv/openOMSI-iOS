@@ -384,7 +384,7 @@ impl Shell {
 }
 
 /// The launcher's logo (`launcher/ui/logo.svg`), as the pixels of a texture of `LOGO_PX`.
-const LOGO: &str = include_str!("../../../../launcher/ui/logo.svg");
+const LOGO: &str = include_str!("../../../../assets/logos/launcher-logo.svg");
 // (drawn 32 interface pixels wide, twice that on a Retina screen: a texture of about that
 // size, since a much larger one squeezed without mipmaps came out blurred and jagged)
 const LOGO_PX: u32 = 64;
