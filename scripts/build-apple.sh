@@ -78,7 +78,7 @@ sim() {
     app="$dist/derived/Build/Products/Release-iphonesimulator/openOMSI.app"
     xcrun simctl boot "$device" 2>/dev/null || true
     xcrun simctl install "$device" "$app"
-    xcrun simctl launch "$device" org.openomsi.openomsi
+    xcrun simctl launch "$device" io.github.turbo-devv.openomsi
 }
 
 # The App Store Connect API key, for xcodebuild's automatic signing on a machine that is
@@ -93,7 +93,7 @@ asc_auth() {
 # (OPENOMSI_IOS_PROFILE, the profile's name): cloud signing needs an Admin API key.
 ios_export_signing() {
     if [ -n "${OPENOMSI_IOS_PROFILE:-}" ]; then
-        printf '<key>signingStyle</key><string>manual</string>\n<key>signingCertificate</key><string>Apple Distribution</string>\n<key>provisioningProfiles</key><dict><key>org.openomsi.openomsi</key><string>%s</string></dict>\n' "$OPENOMSI_IOS_PROFILE"
+        printf '<key>signingStyle</key><string>manual</string>\n<key>signingCertificate</key><string>Apple Distribution</string>\n<key>provisioningProfiles</key><dict><key>io.github.turbo-devv.openomsi</key><string>%s</string></dict>\n' "$OPENOMSI_IOS_PROFILE"
     else
         echo '<key>signingStyle</key><string>automatic</string>'
     fi
@@ -104,7 +104,12 @@ ipa() {
     rust ios
     project
     mkdir -p "$dist"
-    xcb -scheme openOMSI-iOS -configuration Release -destination "generic/platform=iOS" -archivePath "$dist/openOMSI-iOS.xcarchive" OPENOMSI_SKIP_RUST=1 $(asc_auth) archive
+    # with a profile named, the archive is signed with it too (no Apple account in Xcode needed)
+    set --
+    if [ -n "${OPENOMSI_IOS_PROFILE:-}" ]; then
+        set -- CODE_SIGN_STYLE=Manual "CODE_SIGN_IDENTITY=Apple Distribution" "PROVISIONING_PROFILE_SPECIFIER=$OPENOMSI_IOS_PROFILE"
+    fi
+    xcb -scheme openOMSI-iOS -configuration Release -destination "generic/platform=iOS" -archivePath "$dist/openOMSI-iOS.xcarchive" OPENOMSI_SKIP_RUST=1 "$@" $(asc_auth) archive
     cat > "$dist/export-ios.plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">

@@ -48,6 +48,11 @@ App Store build (`dist/apple/openOMSI.ipa`):
 OPENOMSI_TEAM_ID=XXXXXXXXXX scripts/build-apple.sh ipa
 ```
 
+To sign with an App Store provisioning profile that is already installed, instead of automatic
+signing, add `OPENOMSI_IOS_PROFILE="<profile name>"`. The bundle identifier is
+`io.github.turbo-devv.openomsi`; change it in `apple/project.yml` and `scripts/build-apple.sh`
+to build under your own account.
+
 The version is 0.3.60 unless `OPENOMSI_VERSION` is set. The build number is the commit count.
 
 ## Game files
