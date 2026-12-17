@@ -1422,6 +1422,8 @@
 "via {stop}": "přes {stop}"
 "openOMSI {version} is available": "Je k dispozici openOMSI {version}"
 "Sessions and servers are run by players, not by openOMSI. The host receives your driver name, network address, chat and voice, and may keep logs.": "Relace a servery provozují hráči, ne openOMSI. Hostitel dostává vaše jméno řidiče, síťovou adresu, chat a hlas a může uchovávat záznamy."
+"Sessions and servers are run by players, not by openOMSI. The host receives your driver name and network address, and may keep logs.": "Relace a servery provozují hráči, ne openOMSI. Hostitel dostává vaše jméno řidiče a síťovou adresu a může uchovávat záznamy."
+"As the host, your game receives your players' driver names and network addresses. You are responsible for what you keep of it, such as logs and bans.": "Jako hostitel vaše hra dostává jména řidičů a síťové adresy vašich hráčů. Odpovídáte za to, co si z toho ponecháte, například záznamy a zákazy."
 "As the host, your game receives your players' driver names, network addresses, chat and voice. You are responsible for what you keep of it, such as logs and bans.": "Jako hostitel vaše hra dostává jména řidičů, síťové adresy, chat a hlas vašich hráčů. Odpovídáte za to, co si z toho ponecháte, například záznamy a zákazy."
 "Community server": "Komunitní server"
 "Run by openOMSI": "Provozuje openOMSI"

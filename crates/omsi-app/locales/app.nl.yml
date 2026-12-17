@@ -1779,6 +1779,8 @@
 "via {stop}": "via {stop}"
 "openOMSI {version} is available": "openOMSI {version} is beschikbaar"
 "Sessions and servers are run by players, not by openOMSI. The host receives your driver name, network address, chat and voice, and may keep logs.": "Sessies en servers worden door spelers beheerd, niet door openOMSI. De host ontvangt je chauffeursnaam, netwerkadres, chat en stem, en kan logboeken bewaren."
+"Sessions and servers are run by players, not by openOMSI. The host receives your driver name and network address, and may keep logs.": "Sessies en servers worden door spelers beheerd, niet door openOMSI. De host ontvangt je chauffeursnaam en netwerkadres, en kan logboeken bewaren."
+"As the host, your game receives your players' driver names and network addresses. You are responsible for what you keep of it, such as logs and bans.": "Als host ontvangt je spel de chauffeursnamen en netwerkadressen van je spelers. Jij bent verantwoordelijk voor wat je daarvan bewaart, zoals logboeken en bans."
 "As the host, your game receives your players' driver names, network addresses, chat and voice. You are responsible for what you keep of it, such as logs and bans.": "Als host ontvangt je spel de chauffeursnamen, netwerkadressen, chat en stemmen van je spelers. Jij bent verantwoordelijk voor wat je daarvan bewaart, zoals logboeken en bans."
 "Community server": "Communityserver"
 "Run by openOMSI": "Beheerd door openOMSI"

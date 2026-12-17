@@ -7,8 +7,10 @@ impl App {
     /// game that hosts or joins a session, not a dedicated server, which only relays), its
     /// keys, packets and sound handled there.
     pub(super) fn tick_voice(&mut self, dt: f32) {
-        let wanted =
-            self.settings.voice_enabled && self.args.server.is_none() && self.net.lan.is_some();
+        let wanted = omsi_net::PLAYER_COMMS
+            && self.settings.voice_enabled
+            && self.args.server.is_none()
+            && self.net.lan.is_some();
         // a game that hosts relays voice by its own range, whether it talks itself or not
         if self.args.server.is_none() {
             let range = self.settings.voice_range;
@@ -35,8 +37,6 @@ impl App {
             return;
         }
         if self.sound.voice.is_none() {
-            // (the first time on this machine: the system asks for the microphone now)
-            crate::platform::request_microphone();
             let first = voice_first_time();
             self.sound.voice = Some(crate::voice_chat::VoiceChat::new(first));
         }

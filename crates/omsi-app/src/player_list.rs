@@ -145,18 +145,18 @@ pub(crate) fn items(app: &App, kind: &ListKind) -> Vec<(String, String)> {
     let my_id = app.net.lan.as_ref().map(|l| l.my_id).unwrap_or(0);
     match kind {
         ListKind::PlayerList => {
-            let mut out = vec![(
-                format!(
-                    "{}: {}",
-                    tr("Voice chat of everybody else"),
-                    if app.settings.voice_all_off {
-                        tr("off")
-                    } else {
-                        tr("on")
-                    }
-                ),
-                "vall".into(),
-            )];
+            let mut out = Vec::new();
+            if omsi_net::PLAYER_COMMS {
+                let state = if app.settings.voice_all_off {
+                    tr("off")
+                } else {
+                    tr("on")
+                };
+                out.push((
+                    format!("{}: {state}", tr("Voice chat of everybody else")),
+                    "vall".into(),
+                ));
+            }
             for p in &list {
                 let you = if p.id == my_id {
                     format!(" ({})", tr("you"))
@@ -202,16 +202,16 @@ pub(crate) fn items(app: &App, kind: &ListKind) -> Vec<(String, String)> {
                 )];
             };
             let muted = app.sound.voice_mutes.is_muted(&p.name);
-            let mut out = vec![
-                noop(format!(
-                    "{} (#{}) - {}{}",
-                    p.name,
-                    p.id,
-                    describe(app, p, &tr),
-                    role_word(p, &tr)
-                )),
-                // (a mute is this player's own: by name, kept between sessions)
-                if muted {
+            let mut out = vec![noop(format!(
+                "{} (#{}) - {}{}",
+                p.name,
+                p.id,
+                describe(app, p, &tr),
+                role_word(p, &tr)
+            ))];
+            // (a mute is this player's own: by name, kept between sessions)
+            if omsi_net::PLAYER_COMMS {
+                out.push(if muted {
                     (
                         tr("Voice chat: muted. Hear them again"),
                         format!("vunmute {}", t.tag()),
@@ -221,8 +221,8 @@ pub(crate) fn items(app: &App, kind: &ListKind) -> Vec<(String, String)> {
                         tr("Voice chat: audible. Mute them"),
                         format!("vmute {}", t.tag()),
                     )
-                },
-            ];
+                });
+            }
             // (#2859) the conductor of our bus: the player who sells the tickets and gives the
             // change at our cash desk while we drive (only somebody riding in the bus)
             if let Some(lan) = app.net.lan.as_ref() {
@@ -255,14 +255,16 @@ pub(crate) fn items(app: &App, kind: &ListKind) -> Vec<(String, String)> {
                 ] {
                     out.push((tr(label), format!("run {command} {}", tag(app, *t))));
                 }
-                out.push((
-                    tr("Silence their voice chat for everybody"),
-                    format!("run vmute {}", tag(app, *t)),
-                ));
-                out.push((
-                    tr("Allow their voice chat again"),
-                    format!("run vunmute {}", tag(app, *t)),
-                ));
+                if omsi_net::PLAYER_COMMS {
+                    out.push((
+                        tr("Silence their voice chat for everybody"),
+                        format!("run vmute {}", tag(app, *t)),
+                    ));
+                    out.push((
+                        tr("Allow their voice chat again"),
+                        format!("run vunmute {}", tag(app, *t)),
+                    ));
+                }
                 out.push((tr("Send away..."), format!("do kick {}", t.tag())));
                 out.push((tr("Ban this machine..."), format!("do ban {}", t.tag())));
             }

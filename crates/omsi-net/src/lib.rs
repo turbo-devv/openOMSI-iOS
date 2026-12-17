@@ -110,6 +110,11 @@ pub mod var_schema;
 pub mod vars;
 pub mod voice_net;
 pub use voice_net::{VoiceIn, VoicePolicy};
+
+/// Whether players can write and talk to each other. The phone builds have neither the text
+/// chat nor voice chat: the app stores ask for reporting and blocking of user-generated
+/// content, which the game has none of. A phone that hosts still relays between the others.
+pub const PLAYER_COMMS: bool = !cfg!(any(target_os = "android", target_os = "ios"));
 mod discovery;
 mod host_ports;
 pub mod hostkey;
@@ -2049,6 +2054,9 @@ impl LanSession {
         if !matches!(self.role, Role::Host) {
             return Err("only the host speaks to one player".into());
         }
+        if !PLAYER_COMMS {
+            return Err("chat is not available on phones and tablets".into());
+        }
         let name = clean_text(name, MAX_NAME);
         let addr = self
             .peers
@@ -2061,6 +2069,9 @@ impl LanSession {
     }
 
     pub fn say(&mut self, text: &str) -> Result<(), String> {
+        if !PLAYER_COMMS {
+            return Err("chat is not available on phones and tablets".into());
+        }
         let text = clean_text(text, MAX_CHAT);
         if text.is_empty() {
             return Err("nothing to say".into());
@@ -3018,7 +3029,7 @@ impl LanSession {
                     ) else {
                         continue;
                     };
-                    if !text.is_empty() {
+                    if PLAYER_COMMS && !text.is_empty() {
                         log::info!("LAN chat <{name}> {text}");
                         self.events.push(LanEvent::Chat {
                             id,
@@ -3247,8 +3258,11 @@ impl LanSession {
             return;
         }
         let name = peer.label();
-        log::info!("LAN chat <{name}> {text}");
         self.broadcast(format!("SAY|{id}|{name}|{text}").as_bytes(), Some(id));
+        if !PLAYER_COMMS {
+            return;
+        }
+        log::info!("LAN chat <{name}> {text}");
         self.events.push(LanEvent::Chat {
             id,
             name,

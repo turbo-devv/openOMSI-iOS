@@ -1117,6 +1117,8 @@
 "via {stop}": "ผ่าน {stop}"
 "openOMSI {version} is available": "มี openOMSI {version} แล้ว"
 "Sessions and servers are run by players, not by openOMSI. The host receives your driver name, network address, chat and voice, and may keep logs.": "เซสชันและเซิร์ฟเวอร์ดำเนินการโดยผู้เล่น ไม่ใช่ openOMSI โฮสต์จะได้รับชื่อคนขับ ที่อยู่เครือข่าย แชต และเสียงของคุณ และอาจเก็บบันทึกไว้"
+"Sessions and servers are run by players, not by openOMSI. The host receives your driver name and network address, and may keep logs.": "เซสชันและเซิร์ฟเวอร์ดำเนินการโดยผู้เล่น ไม่ใช่ openOMSI โฮสต์จะได้รับชื่อคนขับและที่อยู่เครือข่ายของคุณ และอาจเก็บบันทึกไว้"
+"As the host, your game receives your players' driver names and network addresses. You are responsible for what you keep of it, such as logs and bans.": "ในฐานะโฮสต์ เกมของคุณจะได้รับชื่อคนขับและที่อยู่เครือข่ายของผู้เล่น คุณต้องรับผิดชอบสิ่งที่คุณเก็บไว้ เช่น บันทึกและการแบน"
 "As the host, your game receives your players' driver names, network addresses, chat and voice. You are responsible for what you keep of it, such as logs and bans.": "ในฐานะโฮสต์ เกมของคุณจะได้รับชื่อคนขับ ที่อยู่เครือข่าย แชต และเสียงของผู้เล่น คุณต้องรับผิดชอบสิ่งที่คุณเก็บไว้ เช่น บันทึกและการแบน"
 "Community server": "เซิร์ฟเวอร์ชุมชน"
 "Run by openOMSI": "ดำเนินการโดย openOMSI"

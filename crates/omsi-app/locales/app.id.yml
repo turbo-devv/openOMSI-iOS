@@ -1117,6 +1117,8 @@
 "via {stop}": "melalui {stop}"
 "openOMSI {version} is available": "openOMSI {version} tersedia"
 "Sessions and servers are run by players, not by openOMSI. The host receives your driver name, network address, chat and voice, and may keep logs.": "Sesi dan server dijalankan oleh pemain, bukan oleh openOMSI. Host menerima nama sopir, alamat jaringan, obrolan, dan suara Anda, serta dapat menyimpan log."
+"Sessions and servers are run by players, not by openOMSI. The host receives your driver name and network address, and may keep logs.": "Sesi dan server dijalankan oleh pemain, bukan oleh openOMSI. Host menerima nama sopir dan alamat jaringan Anda, serta dapat menyimpan log."
+"As the host, your game receives your players' driver names and network addresses. You are responsible for what you keep of it, such as logs and bans.": "Sebagai host, game Anda menerima nama sopir dan alamat jaringan pemain Anda. Anda bertanggung jawab atas apa yang Anda simpan, seperti log dan larangan."
 "As the host, your game receives your players' driver names, network addresses, chat and voice. You are responsible for what you keep of it, such as logs and bans.": "Sebagai host, game Anda menerima nama sopir, alamat jaringan, obrolan, dan suara pemain Anda. Anda bertanggung jawab atas apa yang Anda simpan, seperti log dan larangan."
 "Community server": "Server komunitas"
 "Run by openOMSI": "Dijalankan oleh openOMSI"

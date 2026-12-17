@@ -226,7 +226,13 @@ struct KeyEditor: View {
         let counts = Dictionary(list.filter { $0.scan_code != 0 }.map { ("\($0.scan_code):\($0.modifier & Keys.chord)", 1) }, uniquingKeysWith: +)
         let all = list.enumerated().map { (b: $0.element, i: $0.offset, label: Keys.label($0.element.action)) }
             .filter { x in q.isEmpty || x.label.lowercased().contains(q) || x.b.action.lowercased().contains(q) || Keys.name(x.b.scan_code, x.b.modifier).lowercased().contains(q) || (Keys.known[x.b.action] ?? "").lowercased().contains(q) }
-        let shown = sec == "game" ? all.filter { $0.b.action.hasPrefix("vr_") } + all.filter { !$0.b.action.hasPrefix("vr_") } : all
+        #if os(iOS)
+        // (phones and tablets have neither chat nor voice chat)
+        let listed = all.filter { $0.b.action.range(of: "^(chat_|voice_(radio|nearby)$)", options: .regularExpression) == nil }
+        #else
+        let listed = all
+        #endif
+        let shown = sec == "game" ? listed.filter { $0.b.action.hasPrefix("vr_") } + listed.filter { !$0.b.action.hasPrefix("vr_") } : listed
         let newAction = filter.trimmingCharacters(in: .whitespaces)
         let canAdd = shown.isEmpty && newAction.count > 1 && newAction.range(of: "^[A-Za-z0-9_]+$", options: .regularExpression) != nil
         VStack(alignment: .leading, spacing: 16) {

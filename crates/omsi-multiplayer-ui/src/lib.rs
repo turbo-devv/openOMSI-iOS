@@ -360,13 +360,17 @@ pub fn players(sh: &mut Panel<'_>, v: &View, area: Rect) {
         Some("search"),
     );
     let mut voice = v.voice;
-    if checkbox(
-        &mut sh.ui,
-        "pause-online-voice-all",
-        Rect::new(area.x, area.y + 48.0, area.w, 36.0),
-        &mut voice,
-        &omsi_ui::tr("Listen to other players"),
-    ) {
+    // (phones and tablets have no voice chat)
+    let has_voice = !cfg!(any(target_os = "android", target_os = "ios"));
+    if has_voice
+        && checkbox(
+            &mut sh.ui,
+            "pause-online-voice-all",
+            Rect::new(area.x, area.y + 48.0, area.w, 36.0),
+            &mut voice,
+            &omsi_ui::tr("Listen to other players"),
+        )
+    {
         sh.actions.push(Action::OnlineAction(0, "vall".into()));
     }
     let query = sh.state.search.trim().to_lowercase();

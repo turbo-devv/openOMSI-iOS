@@ -2083,6 +2083,8 @@
 "via {stop}": "preko {stop}"
 "openOMSI {version} is available": "openOMSI {version} je dostupan"
 "Sessions and servers are run by players, not by openOMSI. The host receives your driver name, network address, chat and voice, and may keep logs.": "Sesije i servere vode igrači, a ne openOMSI. Domaćin dobija vaše ime vozača, mrežnu adresu, čet i glas i može da čuva zapise."
+"Sessions and servers are run by players, not by openOMSI. The host receives your driver name and network address, and may keep logs.": "Sesije i servere vode igrači, a ne openOMSI. Domaćin dobija vaše ime vozača i mrežnu adresu i može da čuva zapise."
+"As the host, your game receives your players' driver names and network addresses. You are responsible for what you keep of it, such as logs and bans.": "Kao domaćin, vaša igra dobija imena vozača i mrežne adrese vaših igrača. Vi ste odgovorni za ono što od toga čuvate, kao što su zapisi i zabrane."
 "As the host, your game receives your players' driver names, network addresses, chat and voice. You are responsible for what you keep of it, such as logs and bans.": "Kao domaćin, vaša igra dobija imena vozača, mrežne adrese, čet i glas vaših igrača. Vi ste odgovorni za ono što od toga čuvate, kao što su zapisi i zabrane."
 "Community server": "Server zajednice"
 "Run by openOMSI": "Vodi ga openOMSI"

@@ -453,7 +453,9 @@ struct SettingsPage: View {
                     SettingToggle(label: "Discord: multiplayer and the number of players", key: "discord_players", fallback: true)
                     SettingToggle(label: "Discord: buttons to the website and the community", key: "discord_buttons", fallback: true)
                 }
+                #if os(macOS)
                 SettingToggle(label: "Voice chat in multiplayer", key: "voice_enabled", fallback: false, help: "Hold the nearby (V) or radio (B) key to talk. The microphone is used only while a key is held; nothing is recorded")
+                #endif
             }
             SettingToggle(label: "Disable plugins", key: "disable_plugins", fallback: true, help: "Starts the next game without Lua or legacy OMSI plugins, including vehicle plugins. Plugin features will be unavailable. Normal bus scripts still run.")
             SettingSlider(label: "Game interface size", key: "ui_scale", range: 0.5 ... 2, step: 0.05, fallback: 1, round: 0.01) { pct($0) }
@@ -467,8 +469,10 @@ struct SettingsPage: View {
             SettingToggle(label: "Notes: the bus's own messages", key: "notes_script", fallback: true)
             SettingToggle(label: "Notes: the end of a trip", key: "notes_trip", fallback: true)
             SettingToggle(label: "Notes: tickets and change", key: "notes_tickets", fallback: true)
+            #if os(macOS)
             SettingToggle(label: "Chat in online games", key: "chat", fallback: true)
             SettingSlider(label: "Chat size", key: "chat_size", range: 0.5 ... 3, step: 0.1, fallback: 1, round: 0.1) { pct($0) }
+            #endif
             SettingToggle(label: "Other players' names above their buses", key: "name_tags", fallback: true)
             SettingSelect(label: "Photo mode", key: "photo_mode", options: [("simple", "Simple"), ("advanced", "Advanced (for photographers)")], help: "Simple: the lens, the look and the frame. Advanced: a camera body - sensor size, P/A/S/M exposure with ISO and metering, white balance in kelvin, tilt-shift, histogram, focus peaking, bracketing and 16-bit PNG.")
             SectionTitle("Navigator").padding(.top, 8)

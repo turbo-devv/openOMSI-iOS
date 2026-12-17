@@ -1117,6 +1117,8 @@
 "via {stop}": "{stop} 경유"
 "openOMSI {version} is available": "openOMSI {version}을(를) 사용할 수 있습니다"
 "Sessions and servers are run by players, not by openOMSI. The host receives your driver name, network address, chat and voice, and may keep logs.": "세션과 서버는 openOMSI가 아니라 플레이어가 운영합니다. 호스트는 운전자 이름, 네트워크 주소, 채팅과 음성을 받으며 로그를 보관할 수 있습니다."
+"Sessions and servers are run by players, not by openOMSI. The host receives your driver name and network address, and may keep logs.": "세션과 서버는 openOMSI가 아니라 플레이어가 운영합니다. 호스트는 운전자 이름과 네트워크 주소를 받으며 로그를 보관할 수 있습니다."
+"As the host, your game receives your players' driver names and network addresses. You are responsible for what you keep of it, such as logs and bans.": "호스트로서 당신의 게임은 플레이어의 운전자 이름과 네트워크 주소를 받습니다. 로그와 차단 목록처럼 그중 보관하는 것에 대한 책임은 당신에게 있습니다."
 "As the host, your game receives your players' driver names, network addresses, chat and voice. You are responsible for what you keep of it, such as logs and bans.": "호스트로서 당신의 게임은 플레이어의 운전자 이름, 네트워크 주소, 채팅과 음성을 받습니다. 로그와 차단 목록처럼 그중 보관하는 것에 대한 책임은 당신에게 있습니다."
 "Community server": "커뮤니티 서버"
 "Run by openOMSI": "openOMSI 운영"

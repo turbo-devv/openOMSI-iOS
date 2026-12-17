@@ -2083,6 +2083,8 @@
 "via {stop}": "por {stop}"
 "openOMSI {version} is available": "openOMSI {version} está disponible"
 "Sessions and servers are run by players, not by openOMSI. The host receives your driver name, network address, chat and voice, and may keep logs.": "Las sesiones y los servidores los gestionan jugadores, no openOMSI. El anfitrión recibe tu nombre de conductor, tu dirección de red, tu chat y tu voz, y puede guardar registros."
+"Sessions and servers are run by players, not by openOMSI. The host receives your driver name and network address, and may keep logs.": "Las sesiones y los servidores los gestionan jugadores, no openOMSI. El anfitrión recibe tu nombre de conductor y tu dirección de red, y puede guardar registros."
+"As the host, your game receives your players' driver names and network addresses. You are responsible for what you keep of it, such as logs and bans.": "Como anfitrión, tu juego recibe los nombres de conductor y las direcciones de red de tus jugadores. Eres responsable de lo que conserves, como los registros y las expulsiones."
 "As the host, your game receives your players' driver names, network addresses, chat and voice. You are responsible for what you keep of it, such as logs and bans.": "Como anfitrión, tu juego recibe los nombres de conductor, las direcciones de red, el chat y la voz de tus jugadores. Eres responsable de lo que conserves, como los registros y las expulsiones."
 "Community server": "Servidor de la comunidad"
 "Run by openOMSI": "Gestionado por openOMSI"

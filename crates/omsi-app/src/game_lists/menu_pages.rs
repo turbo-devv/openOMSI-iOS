@@ -328,8 +328,8 @@ pub(super) fn options_pages(app: &App) -> Vec<Page> {
         switch_row(app, "notes_trip", "Notes: the end of a trip", "The trip's end and the next one").filter(|_| s.notes),
         switch_row(app, "notes_tickets", "Notes: tickets and change", "What a passenger asks for, what they paid and the change due").filter(|_| s.notes),
         switch_row(app, "notes_tickets_right", "Notes: tickets and change on the right", "Keep the ticket and change note in a panel on the right, for head tracking (TrackIR)").filter(|_| s.notes && s.notes_tickets),
-        switch_row(app, "chat", "Chat in online games", "Shows the chat of a LAN session"),
-        slider_row(app, "chat_size", "Chat size", "The chat's texts on top of the interface size (also Ctrl + the mouse wheel over the chat)", &pct),
+        switch_row(app, "chat", "Chat in online games", "Shows the chat of a LAN session").filter(|_| omsi_net::PLAYER_COMMS),
+        slider_row(app, "chat_size", "Chat size", "The chat's texts on top of the interface size (also Ctrl + the mouse wheel over the chat)", &pct).filter(|_| omsi_net::PLAYER_COMMS),
         switch_row(app, "name_tags", "Other players' names above their buses", "Shows the names of the other players"),
         Some(button("Remote cockpit", "Open", &app.remote_description(), "remote_panel")),
         Some(opens("Reset all settings...", "Everything but the language, the key bindings and the game folder goes back to how it came", "reset")),
@@ -446,11 +446,11 @@ fn sound_rows(app: &App, file: &serde_json::Value) -> Vec<(String, String)> {
         switch_row(app, "doppler", "Doppler effect", "Approaching sounds higher, receding ones lower"),
         switch_row(app, "audio_surround", "5.1 sound (five speakers)", "On a 5.1 system each sound comes from the speakers where it is: a door from the side it opens on, the engine from behind the cab. Two speakers only: off"),
         select_row(file, "pax_voices", "Passenger voices", "What passengers say"),
-        switch_row(app, "voice_enabled", "Voice chat in multiplayer", "Hold the nearby (V) or radio (B) key to talk. The microphone is used only while a key is held; nothing is recorded"),
-        switch_row(app, "voice_all_off", "Everybody else's voice chat off", "Single players are muted in the player list"),
-        switch_row(app, "voice_talker_list", "Show who is talking", "A line for each player you hear"),
-        slider_row(app, "voice_volume", "Voices: volume", "How loud the other players' voices are", &pct),
-        slider_row(app, "voice_mic_gain", "Microphone gain", "How much your microphone is amplified", &pct),
+        switch_row(app, "voice_enabled", "Voice chat in multiplayer", "Hold the nearby (V) or radio (B) key to talk. The microphone is used only while a key is held; nothing is recorded").filter(|_| omsi_net::PLAYER_COMMS),
+        switch_row(app, "voice_all_off", "Everybody else's voice chat off", "Single players are muted in the player list").filter(|_| omsi_net::PLAYER_COMMS),
+        switch_row(app, "voice_talker_list", "Show who is talking", "A line for each player you hear").filter(|_| omsi_net::PLAYER_COMMS),
+        slider_row(app, "voice_volume", "Voices: volume", "How loud the other players' voices are", &pct).filter(|_| omsi_net::PLAYER_COMMS),
+        slider_row(app, "voice_mic_gain", "Microphone gain", "How much your microphone is amplified", &pct).filter(|_| omsi_net::PLAYER_COMMS),
     ]
         .into_iter()
         .chain(crate::radio::option_rows(app, &pct))

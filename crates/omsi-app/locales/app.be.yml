@@ -1409,6 +1409,8 @@
 "via {stop}": "праз {stop}"
 "openOMSI {version} is available": "Даступная openOMSI {version}"
 "Sessions and servers are run by players, not by openOMSI. The host receives your driver name, network address, chat and voice, and may keep logs.": "Сесіі і серверы вядуць гульцы, а не openOMSI. Хост атрымлівае ваша імя вадзіцеля, сеткавы адрас, паведамленні чата і голас і можа захоўваць журналы."
+"Sessions and servers are run by players, not by openOMSI. The host receives your driver name and network address, and may keep logs.": "Сесіі і серверы вядуць гульцы, а не openOMSI. Хост атрымлівае ваша імя вадзіцеля і сеткавы адрас і можа захоўваць журналы."
+"As the host, your game receives your players' driver names and network addresses. You are responsible for what you keep of it, such as logs and bans.": "Як хост, ваша гульня атрымлівае імёны вадзіцеляў і сеткавыя адрасы вашых гульцоў. Вы адказваеце за тое, што з гэтага захоўваеце, напрыклад журналы і баны."
 "As the host, your game receives your players' driver names, network addresses, chat and voice. You are responsible for what you keep of it, such as logs and bans.": "Як хост, ваша гульня атрымлівае імёны вадзіцеляў, сеткавыя адрасы, паведамленні чата і галасы вашых гульцоў. Вы адказваеце за тое, што з гэтага захоўваеце, напрыклад журналы і баны."
 "Community server": "Сервер супольнасці"
 "Run by openOMSI": "Працуе ад openOMSI"

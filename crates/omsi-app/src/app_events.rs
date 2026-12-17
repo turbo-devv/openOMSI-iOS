@@ -306,7 +306,8 @@ impl ApplicationHandler for App {
                 // front door key (keyboard.cfg `bus_doorfront0 181`)
                 // (only while `chat_open` is on its own key: one the player moved it to is
                 // the only one, #130)
-                if event.state == ElementState::Pressed
+                if omsi_net::PLAYER_COMMS
+                    && event.state == ElementState::Pressed
                     && event.text.as_deref() == Some("/")
                     && event.physical_key != PhysicalKey::Code(KeyCode::NumpadDivide)
                     && self.input.game_keys.iter().any(|b| {

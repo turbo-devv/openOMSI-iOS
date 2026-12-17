@@ -798,6 +798,10 @@ impl Settings {
             }
         }
         let mut s = Self::from_text(&text);
+        if !omsi_net::PLAYER_COMMS {
+            s.chat = false;
+            s.voice_enabled = false;
+        }
         // OMSI_SAFE_GPU=<n>: the game was started again after its graphics device was lost
         // (see `App::restart_after_device_loss`): lighter on the card each time
         if let Some(n) = omsi_cfg::flags::OMSI_SAFE_GPU.parse::<u32>().filter(|n| *n > 0) {

@@ -1116,6 +1116,8 @@
 "via {stop}": "dadaan sa {stop}"
 "openOMSI {version} is available": "Available na ang openOMSI {version}"
 "Sessions and servers are run by players, not by openOMSI. The host receives your driver name, network address, chat and voice, and may keep logs.": "Ang mga session at server ay pinapatakbo ng mga manlalaro, hindi ng openOMSI. Natatanggap ng host ang pangalan mo bilang driver, ang network address mo, ang chat at boses mo, at maaari itong magtago ng mga log."
+"Sessions and servers are run by players, not by openOMSI. The host receives your driver name and network address, and may keep logs.": "Ang mga session at server ay pinapatakbo ng mga manlalaro, hindi ng openOMSI. Natatanggap ng host ang pangalan mo bilang driver at ang network address mo, at maaari itong magtago ng mga log."
+"As the host, your game receives your players' driver names and network addresses. You are responsible for what you keep of it, such as logs and bans.": "Bilang host, natatanggap ng laro mo ang mga pangalan ng driver at network address ng mga manlalaro mo. Ikaw ang may pananagutan sa itinatago mo mula rito, gaya ng mga log at ban."
 "As the host, your game receives your players' driver names, network addresses, chat and voice. You are responsible for what you keep of it, such as logs and bans.": "Bilang host, natatanggap ng laro mo ang mga pangalan ng driver, network address, chat at boses ng mga manlalaro mo. Ikaw ang may pananagutan sa itinatago mo mula rito, gaya ng mga log at ban."
 "Community server": "Server ng komunidad"
 "Run by openOMSI": "Pinapatakbo ng openOMSI"

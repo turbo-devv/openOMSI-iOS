@@ -1117,6 +1117,8 @@
 "via {stop}": "qua {stop}"
 "openOMSI {version} is available": "Đã có openOMSI {version}"
 "Sessions and servers are run by players, not by openOMSI. The host receives your driver name, network address, chat and voice, and may keep logs.": "Phiên và máy chủ do người chơi vận hành, không phải openOMSI. Chủ phòng nhận được tên tài xế, địa chỉ mạng, tin nhắn trò chuyện và giọng nói của bạn, và có thể lưu nhật ký."
+"Sessions and servers are run by players, not by openOMSI. The host receives your driver name and network address, and may keep logs.": "Phiên và máy chủ do người chơi vận hành, không phải openOMSI. Chủ phòng nhận được tên tài xế và địa chỉ mạng của bạn, và có thể lưu nhật ký."
+"As the host, your game receives your players' driver names and network addresses. You are responsible for what you keep of it, such as logs and bans.": "Là chủ phòng, trò chơi của bạn nhận tên tài xế và địa chỉ mạng của người chơi. Bạn chịu trách nhiệm về những gì mình lưu lại, như nhật ký và lệnh cấm."
 "As the host, your game receives your players' driver names, network addresses, chat and voice. You are responsible for what you keep of it, such as logs and bans.": "Là chủ phòng, trò chơi của bạn nhận tên tài xế, địa chỉ mạng, tin nhắn trò chuyện và giọng nói của người chơi. Bạn chịu trách nhiệm về những gì mình lưu lại, như nhật ký và lệnh cấm."
 "Community server": "Máy chủ cộng đồng"
 "Run by openOMSI": "Do openOMSI vận hành"

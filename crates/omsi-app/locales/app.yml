@@ -4179,6 +4179,10 @@ _version: 2
   en: "Sessions and servers are run by players, not by openOMSI. The host receives your driver name, network address, chat and voice, and may keep logs."
 "As the host, your game receives your players' driver names, network addresses, chat and voice. You are responsible for what you keep of it, such as logs and bans.":
   en: "As the host, your game receives your players' driver names, network addresses, chat and voice. You are responsible for what you keep of it, such as logs and bans."
+"Sessions and servers are run by players, not by openOMSI. The host receives your driver name and network address, and may keep logs.":
+  en: "Sessions and servers are run by players, not by openOMSI. The host receives your driver name and network address, and may keep logs."
+"As the host, your game receives your players' driver names and network addresses. You are responsible for what you keep of it, such as logs and bans.":
+  en: "As the host, your game receives your players' driver names and network addresses. You are responsible for what you keep of it, such as logs and bans."
 "Community server":
   en: "Community server"
 "Run by openOMSI":

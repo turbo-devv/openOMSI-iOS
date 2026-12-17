@@ -1748,6 +1748,8 @@
 "via {stop}": "经 {stop}"
 "openOMSI {version} is available": "openOMSI {version} 已推出"
 "Sessions and servers are run by players, not by openOMSI. The host receives your driver name, network address, chat and voice, and may keep logs.": "会话和服务器由玩家运营，而非 openOMSI。主机会收到你的司机名称、网络地址、聊天和语音，并可能保留日志。"
+"Sessions and servers are run by players, not by openOMSI. The host receives your driver name and network address, and may keep logs.": "会话和服务器由玩家运营，而非 openOMSI。主机会收到你的司机名称和网络地址，并可能保留日志。"
+"As the host, your game receives your players' driver names and network addresses. You are responsible for what you keep of it, such as logs and bans.": "作为主机，你的游戏会收到玩家的司机名称和网络地址。你要为自己保留的内容负责，例如日志和封禁名单。"
 "As the host, your game receives your players' driver names, network addresses, chat and voice. You are responsible for what you keep of it, such as logs and bans.": "作为主机，你的游戏会收到玩家的司机名称、网络地址、聊天和语音。你要为自己保留的内容负责，例如日志和封禁名单。"
 "Community server": "社区服务器"
 "Run by openOMSI": "由 openOMSI 运营"

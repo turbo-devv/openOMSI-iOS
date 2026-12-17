@@ -79,7 +79,7 @@ def write(strings, out=OUT):
 
 
 def game_languages():
-    return re.findall(r'^    \("[A-Z]{3}", "[^"]*", "([^"]+)"', open(LANGS, encoding="utf-8").read(), re.M)
+    return re.findall(r'^    \(\s*"[A-Z]{3}",\s*"[^"]*",\s*"([^"]+)"', open(LANGS, encoding="utf-8").read(), re.M)
 
 
 def write_plists(langs):

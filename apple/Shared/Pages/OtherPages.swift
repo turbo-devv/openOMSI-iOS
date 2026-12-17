@@ -58,7 +58,11 @@ struct MultiplayerPage: View {
 
     private var servers: some View {
         VStack(spacing: 16) {
+            #if os(iOS)
+            Text("Sessions and servers are run by players, not by openOMSI. The host receives your driver name and network address, and may keep logs.").font(.inter(13)).foregroundStyle(Theme.muted).frame(maxWidth: .infinity, alignment: .leading)
+            #else
             Text("Sessions and servers are run by players, not by openOMSI. The host receives your driver name, network address, chat and voice, and may keep logs.").font(.inter(13)).foregroundStyle(Theme.muted).frame(maxWidth: .infinity, alignment: .leading)
+            #endif
             Card("Add server") {
                 ViewThatFits(in: .horizontal) {
                     HStack(spacing: 8) { nameField.frame(width: 180); addressField; addButton }

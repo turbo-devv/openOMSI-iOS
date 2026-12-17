@@ -689,12 +689,6 @@ pub(crate) fn safe_insets() -> (f32, f32, f32, f32) {
     crate::platform::unpack_insets(packed)
 }
 
-/// Ask for the microphone (voice chat) if it is not allowed yet.
-#[rustfmt::skip]
-pub(crate) fn request_microphone() {
-    let _ = with_activity(|env, activity| env.call_method(activity, "requestMicrophone", "()V", &[]).map(|_| ()));
-}
-
 #[rustfmt::skip]
 pub(crate) fn vibrate(ms: u32) {
     static OFF: AtomicBool = AtomicBool::new(false);

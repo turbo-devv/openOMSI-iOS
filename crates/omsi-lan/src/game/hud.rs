@@ -34,10 +34,15 @@ pub fn hud_lines(lan: &LanSession, tr: &dyn Fn(&str) -> String) -> Vec<String> {
         }
         Role::Client => {
             if let Some(why) = lan.rejected.as_ref() {
-                lines.push(
-                    tr("Online: not connected: {reason} (chat /reconnect)")
-                        .replace("{reason}", &tr(why)),
-                );
+                let mut line = tr("Online: not connected: {reason} (chat /reconnect)");
+                // (a phone has no chat to type /reconnect into: the hint goes)
+                if !omsi_net::PLAYER_COMMS {
+                    if let Some(at) = line.rfind(['(', '\u{ff08}']) {
+                        line.truncate(at);
+                        line.truncate(line.trim_end().len());
+                    }
+                }
+                lines.push(line.replace("{reason}", &tr(why)));
             } else if lan.connected {
                 let name = lan
                     .welcome

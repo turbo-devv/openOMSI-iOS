@@ -5,16 +5,23 @@
 //! callback to the encoder through a short queue and are gone.
 
 use crate::codec::RATE;
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
 use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
 use cpal::{FromSample, SampleFormat, SizedSample};
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
 use parking_lot::Mutex;
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
 use std::collections::VecDeque;
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
 use std::sync::Arc;
 
 /// The queue between the device and the voice thread holds at most this much (s); a thread
 /// that does not keep up loses the oldest samples rather than the memory.
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
 const QUEUE_SECS: usize = 1;
 
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
 /// Names of the input devices, for the settings.
 pub fn input_devices() -> Vec<String> {
     let host = cpal::default_host();
@@ -74,6 +81,7 @@ impl Converter {
     }
 }
 
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
 /// An open microphone.
 pub struct Capture {
     _stream: cpal::Stream,
@@ -81,6 +89,7 @@ pub struct Capture {
     pub device: String,
 }
 
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
 fn build<T: SizedSample + Send + 'static>(
     device: &cpal::Device,
     config: &cpal::StreamConfig,
@@ -112,6 +121,7 @@ where
     )
 }
 
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
 impl Capture {
     /// Open the microphone called `name` (empty or not found: the default one).
     pub fn open(name: &str) -> Result<Capture, String> {
@@ -165,6 +175,26 @@ impl Capture {
     pub fn take(&self, out: &mut Vec<f32>) {
         out.extend(self.queue.lock().drain(..));
     }
+}
+
+/// Phones and tablets have no voice chat, and their builds no code that opens a microphone.
+#[cfg(any(target_os = "android", target_os = "ios"))]
+pub fn input_devices() -> Vec<String> {
+    Vec::new()
+}
+
+#[cfg(any(target_os = "android", target_os = "ios"))]
+pub struct Capture {
+    pub device: String,
+}
+
+#[cfg(any(target_os = "android", target_os = "ios"))]
+impl Capture {
+    pub fn open(_name: &str) -> Result<Capture, String> {
+        Err("no microphone found".to_string())
+    }
+
+    pub fn take(&self, _out: &mut Vec<f32>) {}
 }
 
 #[cfg(test)]

@@ -1409,6 +1409,8 @@
 "via {stop}": "{stop} арқылы"
 "openOMSI {version} is available": "openOMSI {version} қолжетімді"
 "Sessions and servers are run by players, not by openOMSI. The host receives your driver name, network address, chat and voice, and may keep logs.": "Сессиялар мен серверлерді openOMSI емес, ойыншылар басқарады. Хост сіздің жүргізуші атыңызды, желі мекенжайыңызды, чатыңыз бен дауысыңызды алады және журналдарды сақтауы мүмкін."
+"Sessions and servers are run by players, not by openOMSI. The host receives your driver name and network address, and may keep logs.": "Сессиялар мен серверлерді openOMSI емес, ойыншылар басқарады. Хост сіздің жүргізуші атыңыз бен желі мекенжайыңызды алады және журналдарды сақтауы мүмкін."
+"As the host, your game receives your players' driver names and network addresses. You are responsible for what you keep of it, such as logs and bans.": "Хост ретінде ойыныңыз ойыншыларыңыздың жүргізуші аттары мен желі мекенжайларын алады. Олардың ішінен не сақтайтыныңызға, мысалы журналдар мен тыйымдарға, өзіңіз жауаптысыз."
 "As the host, your game receives your players' driver names, network addresses, chat and voice. You are responsible for what you keep of it, such as logs and bans.": "Хост ретінде ойыныңыз ойыншыларыңыздың жүргізуші аттарын, желі мекенжайларын, чаты мен дауыстарын алады. Олардың ішінен не сақтайтыныңызға, мысалы журналдар мен тыйымдарға, өзіңіз жауаптысыз."
 "Community server": "Қауымдастық сервері"
 "Run by openOMSI": "openOMSI басқарады"
